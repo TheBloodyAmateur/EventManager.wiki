@@ -1,7 +1,7 @@
 # Configuration specification
 Here is an example on how a configuration file may look like:
 
-```yaml
+```json
 {
   "event": {
     "debuggingMode": false,
@@ -59,7 +59,7 @@ Here is an example on how a configuration file may look like:
 # Partial configuration
 In case not all configuration need to be set the json file can be set accordingly. E.g.: All default configuration suit the current use case except the logFile settings. Then only this part of the json needs to be specified:
 
-```yaml
+```json
 {
   "logFile": {
     "filePath": "/var/log/myApplication/",
