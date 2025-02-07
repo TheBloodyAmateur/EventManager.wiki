@@ -1,3 +1,5 @@
+**Note**: Keep in mind that JSON and XML are not pretty-formatted as shown in this page. This is done here to show the some example events. The actual events are written in a single line.
+
 # Default
 `[07.02.2025 1:13:58.966 pm CET] ERROR io.github.eventmanager.EventManagerTest createDefaultEventsWithArguments 60: key="value" value="key"`
 
