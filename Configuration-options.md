@@ -70,3 +70,15 @@ In case not all configuration need to be set the json file can be set accordingl
 ```
 
 The EventManager (or to be precise, the underlying ConfigLoader class) will load the configuration and replace the missing settings with the default values.
+
+# Set configuration during runtime
+
+It is possible to set and update the configuration during runtime of the application. In this example you can set the **eventFormat** attribute to default:
+
+```java
+public void example(){
+        LogHandler logHandler = new LogHandler(new ConfigLoader("/etc/myApplication/loggingConfig.json"));
+        logHandler.getConfig().getEvent().setEventFormat("default");
+        EventManager eventManager = new EventManager(logHandler);
+    }
+```
