@@ -77,8 +77,8 @@ It is possible to set and update the configuration during runtime of the applica
 
 ```java
 public void example(){
-        LogHandler logHandler = new LogHandler(new ConfigLoader("/etc/myApplication/loggingConfig.json"));
-        logHandler.getConfig().getEvent().setEventFormat("default");
-        EventManager eventManager = new EventManager(logHandler);
-    }
+    LogHandler logHandler = new LogHandler(new ConfigLoader("/etc/myApplication/loggingConfig.json"));
+    logHandler.getConfig().getEvent().setEventFormat("default");
+    EventManager eventManager = new EventManager(logHandler);
+}
 ```
