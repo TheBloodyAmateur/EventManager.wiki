@@ -15,10 +15,26 @@ From then one there might be additional arguments (like key="value")
 
 # CSV
 
+`ERROR,createCSVEvents,io.github.eventmanager.EventManagerTest,07.02.2025 1:13:58.906 pm CET,141test1`
+
+# JSON
+
+```json
+{
+  "luke": "skywalker",
+  "level": "FATAL",
+  "darth": "vader",
+  "methodName": "createJSONEventsWithArguments",
+  "className": "io.github.eventmanager.EventManagerTest",
+  "time": "07.02.2025 1:13:58.934 pm CET",
+  "lineNumber": "278"
+}
+```
+
 # XML
 
 
-```
+```xml
 <event>
     <level>ERROR</level>
     <methodName>createXMLEvents</methodName>
@@ -30,3 +46,7 @@ From then one there might be additional arguments (like key="value")
 ```
 
 # Key-Value (KV)
+
+```
+level="FATAL" methodName="createKVEvents" className="io.github.eventmanager.EventManagerTest" time="07.02.2025 1:13:58.882 pm CET" lineNumber="90" darth="vader" luke="skywalker"
+```
