@@ -1,3 +1,3 @@
-Welcome to the EventManager wiki!
+# Welcome to the EventManager wiki!
 
-As this project is still in development the following pages will be added when the features are ready.
+This section of the project contains all documentation about the code, but also other topics, such as the configuration of the EventManager or possible issues.
