@@ -9,4 +9,14 @@ The log rotation can be configured using the following section of the configurat
 }
 ```
 
-For further information about the general configuration look up the site.
+For further information about the general configuration look up the [documentation](https://github.com/TheBloodyAmateur/EventManager/wiki/Configuration-options#configuration-specification). 
+
+The EventManager offers the possibility to compress the files in either GZIP or ZIP format. More formats may come in the future. To check whether any of the log files need to be rotated/compressed the instance method <checkIfLogFileNeedsRotation> of the LogHandler class can be called:
+
+```java
+public void example(){
+    LogHandler logHandler = new LogHandler(new ConfigLoader("/etc/myApplication/loggingConfig.json"));
+    logHandler.checkIfLogFileNeedsRotation();
+}
+```
+
