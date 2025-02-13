@@ -152,9 +152,4 @@ Release Notes:
 - **Chore**: Update build.gradle to include new dependencies
 - **Improvement**: Refactor user profile page for better performance
 - **Security**: Patch critical vulnerability in session management
-```
-
-### **Conclusion**
-
-- **Only include relevant commits** in the release notes, based on labels like `feat:`, `fix:`, `docs:`, `chore:`, `improvement:`, and `security:`.
-- **By enforcing consistent commit messages** with the correct labels, you help automate and streamline the release process, ensuring that only meaningful changes are included in your release notes.
+``` labels, you help automate and streamline the release process, ensuring that only meaningful changes are included in your release notes.
