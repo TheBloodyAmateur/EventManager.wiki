@@ -23,5 +23,5 @@ public class Main {
 ```
 
 ```bash
-{"lineNumber": "7","methodName": "main"}
+{"lineNumber": "5","methodName": "main"}
 ```
