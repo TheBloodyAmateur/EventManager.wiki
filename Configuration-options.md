@@ -20,6 +20,12 @@ Here is an example on how a configuration file may look like:
     "maxSizeInKB": 131072,
     "rotationPeriodInSeconds": 10,
     "compressionFormat": "gzip"
+  },
+  "internalEvents": {
+    "filePath": "/tmp/",
+    "fileName": "internal",
+    "fileExtension": ".log",
+    "enabled": "true"
   }
 }
 ```
@@ -45,7 +51,7 @@ Here is an example on how a configuration file may look like:
 
   * **fileName**: The name of the log file (Default: "application")
 
-  * **fileExtension**: The file extension of the log file (Default: false)
+  * **fileExtension**: The file extension of the log file (Default: ".log")
 
 
 * The **logRotateConfig** specifies the configuration about the log rotation:
@@ -55,6 +61,17 @@ Here is an example on how a configuration file may look like:
   * **rotationPeriodInSeconds**: The period after which a file should be rotated in seconds (Default: 10)
 
   * **compressionFormat**: The compression format with which the log files should be compromised (Default: gzip)
+
+
+* **internalEvents** specifies configuration about the EventManagers own internal events:
+
+  * **filePath**: The file path of the log file (Default: "/tmp/")
+
+  * **fileName**: The name of the log file (Default: "internal")
+
+  * **fileExtension**: The file extension of the log file (Default: ".log")
+
+  * **enabled**: Whether to enable the internal logs or not (Default: true)
 
 # Partial configuration
 In case not all configuration need to be set the json file can be set accordingly. E.g.: All default configuration suit the current use case except the logFile settings. Then only this part of the json needs to be specified:
