@@ -2,11 +2,11 @@
 
 When writing commit messages, use specific prefixes to label the type of change. These labels will help automate the generation of release notes. We'll only allow the following labels:
 
-- **Feature Commits** (`feat:`)
-- **Bug Fix Commits** (`fix:`)
-- **Documentation Commits** (`docs:`)
-- **Chore Commits** (`chore:`)
-- **Improvements** (`improvement:`)
+- **Features** (`feat:`)
+- **Bug Fixes** (`fix:`)
+- **Documentations** (`docs:`)
+- **Chores** (`chore:`)
+- **Refactors** (`refactor:`)
 - **Security Commits** (`security:`)
 
 ### **Allowed Commit Labels and Their Usage**
@@ -47,13 +47,13 @@ When writing commit messages, use specific prefixes to label the type of change.
      chore: upgrade Gradle to version 7.0
      ```
 
-5. **Improvements**:
+5. **Refactors**:
    - **Label**: `improvement:`
-   - **Purpose**: For enhancing existing features or performance improvements.
+   - **Purpose**: For refactor existing old features.
    - **Example**:
      ```bash
-     improvement: optimize image loading performance
-     improvement: refactor login form for better UX
+     refactor: refactored old ConfigLoader class
+     refactor: improved the Formatter enum
      ```
 
 6. **Security Fixes**:
@@ -98,9 +98,9 @@ When you create a commit, always start your message with one of the allowed labe
    chore: remove unused configuration files
    ```
 
-5. **Improvement Commit**:
+5. **Refactor Commit**:
    ```bash
-   improvement: refactor API response handling for faster processing
+   refactor: refactor API response handling for faster processing
    ```
 
 6. **Security Commit**:
@@ -125,31 +125,3 @@ The **GitHub Actions workflow** will automatically:
    
 4. **Allow Continuous Integration**:
    - The workflow will continue to run, even if some commits don’t match the allowed labels, so the pipeline doesn’t fail due to invalid commit messages.
-
----
-
-### **Example Release Notes Generated from Valid Commits**:
-
-If the following commits are made:
-
-```bash
-feat: add new authentication method
-fix: resolve login page bug
-docs: update README with API usage examples
-chore: update build.gradle to include new dependencies
-improvement: refactor user profile page for better performance
-security: patch critical vulnerability in session management
-```
-
-The generated release notes will look like this:
-
-```
-Release Notes:
-
-- **Feature**: Add new authentication method
-- **Fix**: Resolve login page bug
-- **Docs**: Update README with API usage examples
-- **Chore**: Update build.gradle to include new dependencies
-- **Improvement**: Refactor user profile page for better performance
-- **Security**: Patch critical vulnerability in session management
-``` labels, you help automate and streamline the release process, ensuring that only meaningful changes are included in your release notes.
