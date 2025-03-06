@@ -26,7 +26,19 @@ Here is an example on how a configuration file may look like:
     "fileName": "internal",
     "fileExtension": ".log",
     "enabled": "true"
-  }
+  },
+  "processors": [
+    {
+      "name": "MaskIPV4Address",
+      "parameters": {
+        "excludeRanges": ["192.168.1.0/24", "10.0.0.0/8"]
+      }
+    },
+    {
+      "name": "MaskPasswords",
+      "parameters": {}
+    }
+  ]
 }
 ```
 
@@ -44,6 +56,7 @@ Here is an example on how a configuration file may look like:
 
   * **eventFormat**: Specifies the format of the events. Some of the options include csv, xml, json, kv (Key-Value) or the default format of the EventManager (Default: default).
 
+<hr>
 
 * The **logFile** object defines basic settings for the log file:
 
@@ -53,6 +66,7 @@ Here is an example on how a configuration file may look like:
 
   * **fileExtension**: The file extension of the log file (Default: ".log")
 
+<hr>
 
 * The **logRotateConfig** specifies the configuration about the log rotation:
 
@@ -62,6 +76,7 @@ Here is an example on how a configuration file may look like:
 
   * **compressionFormat**: The compression format with which the log files should be compromised (Default: gzip)
 
+<hr>
 
 * **internalEvents** specifies configuration about the EventManagers own internal events:
 
@@ -73,8 +88,14 @@ Here is an example on how a configuration file may look like:
 
   * **enabled**: Whether to enable the internal logs or not (Default: true)
 
+<hr>
+
+**processors** specifies a list of processors which apply transformations or enrichments on the events:
+
+Each objects represents a processor, specified by the name of the processor(class) and possible parameters specific to the class. Default processor is the MaskPasswords processor.
+
 # Partial configuration
-In case not all configuration need to be set the json file can be set accordingly. E.g.: All default configuration suit the current use case except the logFile settings. Then only this part of the json needs to be specified:
+In case not all configuration needs to be set the json file can be set accordingly. E.g.: All default configuration suit the current use case except the logFile settings. Then only this part of the json needs to be specified:
 
 ```json
 {
