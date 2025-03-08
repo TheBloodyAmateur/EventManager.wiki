@@ -1,0 +1,2 @@
+# Introduction
+Processors are operations which transform or enrich events. When events are logged they are first passed into the processing queue which applies the processors on the events before passing them into the event queue which writes the events to the log file. The default processor is the MaskPassword processor, which masks passwords (in case they were logged (un)willingly.
