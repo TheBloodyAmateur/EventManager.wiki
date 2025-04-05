@@ -34,10 +34,6 @@ They can also be added to the LogHandler, before the EventManager instance is in
 LogHandler logHandler = new LogHandler("/config/path.json", true);
 logHandler.getConfig().getEvent().setEventFormat("json");
 
-OutputEntry outputEntry = new OutputEntry();
-outputEntry.setName("PrintOutput");
-logHandler.getConfig().getOutputs().add(outputEntry);
-
 ProcessorEntry processorEntry = new ProcessorEntry();
 processorEntry.setName("FilterProcessor");
 processorEntry.setParameters(Map.of("termToFilter", List.of("test")));
