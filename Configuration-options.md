@@ -6,8 +6,6 @@ Here is an example on how a configuration file may look like:
   "event": {
     "debuggingMode": false,
     "informationalMode": false,
-    "printAndSaveToFile": false,
-    "printToConsole": false,
     "timeFormat": "dd.MM.yyyy h:mm:ss.SSS a z",
     "eventFormat": "kv"
   },
@@ -36,6 +34,12 @@ Here is an example on how a configuration file may look like:
     },
     {
       "name": "MaskPasswords",
+      "parameters": {}
+    }
+  ],
+  "outputs": [
+    {
+      "name": "PrintOutput",
       "parameters": {}
     }
   ]
@@ -90,9 +94,14 @@ Here is an example on how a configuration file may look like:
 
 <hr>
 
-**processors** specifies a list of processors which apply transformations or enrichments on the events:
+**processors** specifies a list of Processors which apply transformations or enrichments on the events:
 
-Each objects represents a processor, specified by the name of the processor(class) and possible parameters specific to the class. Default processor is the MaskPasswords processor.
+Each objects represents a Processor, specified by the name of the processor(class) and possible parameters specific to the class. Default Processor is the MaskPasswords processor.
+
+<hr>
+
+**outputs** specifies a list of Outputs which send events to a dedicated destination:
+Each objects represents an Output, specified by the name of the output(class) and possible parameters specific to the class. Default Output is the LogOutput output.
 
 # Partial configuration
 In case not all configuration needs to be set the json file can be set accordingly. E.g.: All default configuration suit the current use case except the logFile settings. Then only this part of the json needs to be specified:
