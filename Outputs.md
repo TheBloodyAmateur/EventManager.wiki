@@ -13,7 +13,12 @@ To add a new Output to the pipeline the OutputEntry class can be utilised. In th
 ```java
 LogHandler logHandler = new LogHandler();
 OutputEntry outputEntry = new OutputEntry();
-outputEntry.setName("PrintOutput");
+outputEntry.setName("SocketOutput");
+outputEntry.setParameters(Map.of("socketSettings",
+        List.of(
+                new SocketEntry("localhost", 6000)
+        )
+));
 logHandler.getConfig().getOutputs().add(outputEntry);
 ```
 
@@ -21,12 +26,7 @@ Instances of the OutputEntry class can also be added after the EventManager was 
 
 ```java
 OutputEntry outputEntry = new OutputEntry();
-outputEntry.setName("SocketOutput");
-outputEntry.setParameters(Map.of("socketSettings",
-        List.of(
-                new SocketEntry("localhost", 6000)
-        )
-));
+outputEntry.setName("PrintOutput");
 eventManager.addOutput(outputEntry);
 ```
 
