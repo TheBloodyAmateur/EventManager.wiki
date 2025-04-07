@@ -19,22 +19,17 @@ In case the default configuration (as mentioned in the [documentation](https://g
 In case the configuration was set up with a config file an object can be created by simply passing the path of the configuration to the constructor:
 
 ```java
-public void example(){
-    EventManager eventManager = new EventManager("/etc/myApplication/loggingConfig.json");
-}
+EventManager eventManager = new EventManager("/etc/myApplication/loggingConfig.json");
 ```
 
 If the settings need to be set or changed within the application:
 
 ```java
-public void example(){
-    LogHandler logHandler = new LogHandler(new ConfigLoader(""));
-    logHandler.getConfig().getEvent().setEventFormat("json");
-    logHandler.getConfig().getEvent().setPrintToConsole(true);
-    EventManager eventManager = new EventManager(logHandler);
-}
+LogHandler logHandler = new LogHandler("",true);
+logHandler.getConfig().getEvent().setEventFormat("json");
+EventManager eventManager = new EventManager(logHandler);
 ```
-In this example the an object from the LogHandler class (which is responsible for managing the log files) is created with an empty string as an argument passed to the ConfigLoader class, as we are not utilising any config files. With it the configuration can be set dynamically in the source code.
+In this code snippet a LogHandler object is generated with an empty String, as we do not use a configuration file, and true to activate the print out option. The object can be utilised to set the event format to json. After the custom settings wer set the EventManager object can be utilised.
 
 # Using the EventManager
 
