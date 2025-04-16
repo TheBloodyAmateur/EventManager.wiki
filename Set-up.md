@@ -46,3 +46,13 @@ In case that simple messages do not suffice we can create key-value pairs of mes
 ```java
 eventManager.logWarningMessage(new KeyValueWrapper("user",srcUser), new KeyValueWrapper("action","login"));
 ```
+
+# Ending EventManager 
+
+As the EventManager is a multithreaded library the threads need to be closed properly when the application is shutdown, this can be achieved by calling the "stopPipeline" method:
+
+```java
+EventManager eventManager = new EventManager("");
+eventManager.logFatalMessage("Application is shutting down");
+eventManager.stopPipeline();
+```
